@@ -1,0 +1,14 @@
+import assert from "node:assert";
+import { recommendSize, costPerWear, consentGate, tryOnRequest } from "../src/fitcheck.js";
+assert.equal(recommendSize({chest:92,waist:74}).size,"M");
+assert.equal(recommendSize({chest:92,waist:74,fit:"relaxed"}).size,"M");
+assert.equal(recommendSize({chest:118,waist:100}).size,"XXL");
+assert.throws(()=>recommendSize({chest:0,waist:70}));
+const c=costPerWear({priceIdr:300000,wearsPerMonth:4,months:12,material:"linen"});
+assert.equal(c.totalWears,48); assert.equal(c.costPerWearIdr,6250); assert.equal(c.ecoScore,85);
+assert.equal(consentGate({consent:false,age:25}).allowed,false);
+assert.equal(consentGate({consent:true,age:16}).allowed,false);
+assert.equal(consentGate({consent:true,age:25}).allowed,true);
+assert.equal(tryOnRequest({personImageUrl:"a",garmentImageUrl:"b"}).mode,"mock");
+assert.equal(tryOnRequest({personImageUrl:"a",garmentImageUrl:"b",apiKey:"x"}).mode,"live");
+console.log("senja-fitcheck: 11/11 tests passed");
